@@ -13,6 +13,8 @@ Link: https://upload-maneger.vercel.app/
 - Download do arquivo selecionado.
 - Inclusão e histórico de comentários associados ao documento correto, com data e hora de registro.
 - Exclusão de documento e comentários relacionados em cascata.
+- Painel com resumo da biblioteca, busca por título/arquivo e detalhes do documento selecionado.
+- Estados vazios e formulário de envio com orientações para os formatos aceitos.
 - Interface responsiva para desktop, tablet e celular.
 
 ## Tecnologias
@@ -93,9 +95,16 @@ cd backend && npx tsc --noEmit
 cd frontend && npm run lint && npm run build
 ```
 
-## Deploy
+## Deploy em produção
 
-O deploy público ainda deve ser configurado. Antes de publicar, defina `DATABASE_URL` e `PORT` no ambiente do backend e `APP_API_ROUTE` com a URL pública da API no ambiente do frontend. Após a publicação, inclua aqui a URL pública da aplicação.
+O deploy de produção desta versão ainda está pendente. O frontend e a API precisam ser publicados separadamente:
+
+1. **Frontend** — configure o diretório `frontend` como raiz do projeto, use `npm run build` como comando de build e `dist` como diretório de saída. Defina `APP_API_ROUTE` com a URL pública da API.
+2. **Backend** — publique o diretório `backend` em um host Node.js, com `npm start` como comando de execução e as variáveis `PORT` e `DATABASE_URL` configuradas. Execute `npx prisma migrate deploy` para aplicar as migrations de produção.
+3. **Arquivos enviados** — a API grava os uploads em `backend/uploads`. O host do backend precisa oferecer disco persistente nesse caminho; caso contrário, substitua o armazenamento local por um serviço de arquivos antes de publicar.
+4. Configure o PostgreSQL de produção e confirme que o frontend consegue acessar a API publicada.
+
+Não inclua credenciais ou valores secretos neste arquivo. Cadastre-os como variáveis de ambiente no provedor de hospedagem.
 
 ## Observações
 

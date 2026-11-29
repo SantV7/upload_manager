@@ -1,39 +1,115 @@
 .table {
-  width: 100%;
   display: flex;
+  width: 100%;
+  min-height: 294px;
   flex-direction: column;
 }
 
 .header {
   display: flex;
+  min-height: 48px;
+  align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
-  background: #f9fafb;
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 0 20px;
+  border-bottom: 1px solid #eff0f5;
+  background: #fcfcfe;
+  color: #858b9d;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
 }
 
-.header span {
-  font-size: 0.95rem;
+.dateHeading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .icon_date {
-  margin-bottom: -5px;
+  color: #9da2b1;
 }
 
 .body {
   display: flex;
+  flex: 1;
   flex-direction: column;
+}
+
+.loadingState {
+  display: flex;
+  min-height: 244px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #858b9d;
+  font-size: 11px;
+}
+
+.loadingState svg {
+  color: #6876dc;
+  animation: spin 0.9s linear infinite;
+}
+
+.emptyState {
+  display: flex;
+  min-height: 244px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 13px;
+  border: 1px solid #e8eaff;
+  border-radius: 14px;
+  background: #f2f3ff;
+  color: #6574da;
+}
+
+.emptyState h3 {
+  color: #2b3045;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.emptyState p {
+  max-width: 310px;
+  margin: 7px 0 16px;
+  color: #8a90a1;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.emptyState button {
+  min-height: 38px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.searchHint {
+  color: #a0a5b4;
+  font-size: 10px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 520px) {
   .header {
-    padding: 10px 12px;
-  }
-
-  .header span {
-    font-size: 0.8rem;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 9px;
   }
 }

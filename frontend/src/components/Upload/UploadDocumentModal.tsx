@@ -62,7 +62,7 @@ export const UploadDocumentModal: React.FC<UploadProps> = ({ isOpen, onClose, on
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Enviar Novo Documento">
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <form onSubmit={handleSubmit} className={styles.uploadForm}>
         <Input 
           label="Título" 
           value={title} 
@@ -92,16 +92,19 @@ export const UploadDocumentModal: React.FC<UploadProps> = ({ isOpen, onClose, on
 
         <div className={styles.fileUploadContainer}>
           <label htmlFor="fileInput" className={styles.customFileBtn}>
-            <FolderSearch size={20} />
-            Escolher arquivo
+            <span className={styles.fileIcon}><FolderSearch size={20} /></span>
+            <span>
+              <strong>Escolher um arquivo</strong>
+              <small>PDF, JPG ou PNG · até 10 MB</small>
+            </span>
           </label>
-          <span className={styles.fileName}>
+          <span className={styles.fileName} title={file?.name}>
             {file ? file.name : 'Nenhum arquivo escolhido'}
           </span>
         </div>
 
         <Button variant="primary" type="submit" disabled={loading}>
-          {loading ? 'A enviar...' : 'Enviar'}
+          {loading ? 'Enviando...' : 'Enviar documento'}
         </Button>
       </form>
     </Modal>

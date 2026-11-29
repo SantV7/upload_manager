@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Document } from '../../../types/document_types';
 import styles from './DocumentRow.module.css';
-import { SquarePen, Trash } from 'lucide-react';
+import { SquarePen, Trash, FileText, MessageSquare } from 'lucide-react';
 import { CommentForm } from '../../Comments/CommentForm/CommentForm';
 
 interface DocumentRowProps {
@@ -28,11 +28,17 @@ export const DocumentRow: React.FC<DocumentRowProps> = ({
       className={`${styles.row} ${isSelected ? styles.selected : ''}`} 
       onClick={() => onSelect(document)}
     >
-      <span className={styles.title}>{document.title}</span>
+      <span className={styles.fileIcon}><FileText size={17} /></span>
+      <div className={styles.documentInfo}>
+        <span className={styles.title}>{document.title}</span>
+        {(comments.length > 0) && (
+          <span className={styles.commentCount}><MessageSquare size={11} /> {comments.length}</span>
+        )}
+      </div>
       
       <div className={styles.rightSection}>
         <span className={styles.date}>
-          {new Date(document.createdAt).toLocaleDateString()}
+          {new Date(document.createdAt).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })}
         </span>
         <div className={styles.actions}>
           <button

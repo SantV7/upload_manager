@@ -1,45 +1,86 @@
+.uploadForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .fileUploadContainer {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .customFileBtn {
   display: flex;
-  flex-flow: row wrap;
-  gap: 5px;
-  background-color: #2563eb;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 6px;
+  min-height: 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px dashed #cfd3e5;
+  border-radius: 11px;
+  background: #fafaff;
+  color: #33384d;
   cursor: pointer;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: background-color 0.2s ease;
-
+  transition: border-color 0.18s, background 0.18s;
 }
 
 .customFileBtn:hover {
-  background-color: #1d4ed8;
+  border-color: #727fe0;
+  background: #f5f6ff;
+}
+
+.fileIcon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: #eceeff;
+  color: #5d6cd2;
+}
+
+.customFileBtn strong,
+.customFileBtn small {
+  display: block;
+}
+
+.customFileBtn strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.customFileBtn small {
+  margin-top: 4px;
+  color: #8c92a5;
+  font-size: 9px;
 }
 
 .fileName {
-  font-size: 0.9rem;
-  color: #4b5563;
   overflow: hidden;
+  padding-inline: 2px;
+  color: #72788b;
+  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 220px;
+}
+
+.err_warning {
+  display: none;
+  padding: 9px 11px;
+  border: 1px solid #f3d9dc;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #b74953;
+  font-size: 11px;
+}
+
+.err_warning.active {
+  display: block;
 }
 
 @media (max-width: 520px) {
-  .fileUploadContainer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .fileName {
-    max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
   }
