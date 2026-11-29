@@ -101,7 +101,7 @@ O frontend está publicado em [upload-maneger.vercel.app](https://upload-maneger
 
 A API é executada separadamente e depende de `PORT`, `DATABASE_URL` e das migrations de produção (`npx prisma migrate deploy`). Os uploads são gravados em `backend/uploads`; o host da API precisa manter disco persistente nesse caminho ou usar um serviço de arquivos.
 
-**Status verificado após este deploy:** a página está publicada, mas `GET /documents` retorna HTTP 500 na API. Verifique os logs da API e a conexão com o PostgreSQL para restaurar o carregamento dos documentos.
+**Status verificado:** o projeto Supabase foi retomado e `GET /documents` voltou a responder HTTP 200. A senha do banco foi exposta durante o diagnóstico; troque-a no Supabase e atualize `DATABASE_URL` no Render.
 
 Não inclua credenciais ou valores secretos neste arquivo. Cadastre-os como variáveis de ambiente no provedor de hospedagem.
 
