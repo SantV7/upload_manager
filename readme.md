@@ -97,12 +97,11 @@ cd frontend && npm run lint && npm run build
 
 ## Deploy em produção
 
-O deploy de produção desta versão ainda está pendente. O frontend e a API precisam ser publicados separadamente:
+O frontend está publicado em [upload-maneger.vercel.app](https://upload-maneger.vercel.app/) e atualizado pelo push na branch `main`. O projeto Vercel usa `frontend` como raiz, `npm run build` como comando de build e `dist` como diretório de saída. A variável `APP_API_ROUTE` aponta para a API publicada.
 
-1. **Frontend** — configure o diretório `frontend` como raiz do projeto, use `npm run build` como comando de build e `dist` como diretório de saída. Defina `APP_API_ROUTE` com a URL pública da API.
-2. **Backend** — publique o diretório `backend` em um host Node.js, com `npm start` como comando de execução e as variáveis `PORT` e `DATABASE_URL` configuradas. Execute `npx prisma migrate deploy` para aplicar as migrations de produção.
-3. **Arquivos enviados** — a API grava os uploads em `backend/uploads`. O host do backend precisa oferecer disco persistente nesse caminho; caso contrário, substitua o armazenamento local por um serviço de arquivos antes de publicar.
-4. Configure o PostgreSQL de produção e confirme que o frontend consegue acessar a API publicada.
+A API é executada separadamente e depende de `PORT`, `DATABASE_URL` e das migrations de produção (`npx prisma migrate deploy`). Os uploads são gravados em `backend/uploads`; o host da API precisa manter disco persistente nesse caminho ou usar um serviço de arquivos.
+
+**Status verificado após este deploy:** a página está publicada, mas `GET /documents` retorna HTTP 500 na API. Verifique os logs da API e a conexão com o PostgreSQL para restaurar o carregamento dos documentos.
 
 Não inclua credenciais ou valores secretos neste arquivo. Cadastre-os como variáveis de ambiente no provedor de hospedagem.
 
